@@ -1,12 +1,12 @@
 import type { Timestamp } from 'firebase/firestore';
 
-// "isidoro.mendez@gmail.com" -> "isidoro"
+// "jane.doe@example.com" -> "jane"
 export function shortName(email: string | null | undefined): string {
   if (!email) return '';
   return email.split('@')[0].split(/[._+-]/)[0].toLowerCase();
 }
 
-// "isidoro.mendez@gmail.com" -> "IM"
+// "jane.doe@example.com" -> "JD"
 export function initials(email: string | null | undefined): string {
   if (!email) return '?';
   const parts = email.split('@')[0].split(/[._+-]/).filter(Boolean);
